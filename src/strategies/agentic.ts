@@ -1,5 +1,4 @@
-import { generateText, tool } from "ai";
-import { z } from "zod";
+import { generateText, jsonSchema, tool } from "ai";
 import { llm } from "../models.js";
 import type { ChunkWithEmbedding, RetrievedChunk, StrategyResult } from "../types.js";
 import { search } from "../vector-store.js";
@@ -19,10 +18,16 @@ export async function agenticRAG(
       retrieve: tool({
         description:
           "Search the knowledge base for chunks relevant to a query. Use this to gather context before answering.",
-        parameters: z.object({
-          searchQuery: z
-            .string()
-            .describe("The search query to find relevant documents"),
+        parameters: jsonSchema<{ searchQuery: string }>({
+          type: "object",
+          properties: {
+            searchQuery: {
+              type: "string",
+              description: "The search query to find relevant documents",
+            },
+          },
+          required: ["searchQuery"],
+          additionalProperties: false,
         }),
         execute: async ({ searchQuery }) => {
           loops++;
@@ -37,10 +42,15 @@ export async function agenticRAG(
       refineQuery: tool({
         description:
           "Generate a refined search query based on what you've found so far. Use when initial results are insufficient.",
-        parameters: z.object({
-          originalQuery: z.string(),
-          refinedQuery: z.string().describe("A more specific or alternative query"),
-          reason: z.string().describe("Why you are refining the query"),
+        parameters: jsonSchema<{ originalQuery: string; refinedQuery: string; reason: string }>({
+          type: "object",
+          properties: {
+            originalQuery: { type: "string" },
+            refinedQuery: { type: "string", description: "A more specific or alternative query" },
+            reason: { type: "string", description: "Why you are refining the query" },
+          },
+          required: ["originalQuery", "refinedQuery", "reason"],
+          additionalProperties: false,
         }),
         execute: async ({ refinedQuery }) => {
           loops++;
