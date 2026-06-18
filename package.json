@@ -1,0 +1,23 @@
+{
+  "name": "rag-playground",
+  "version": "1.0.0",
+  "description": "Multi-strategy RAG evaluator — compare 5 retrieval strategies side-by-side",
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx src/ingest.ts",
+    "query": "tsx src/main.ts",
+    "compare": "tsx src/compare.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^3.0.73",
+    "@tavily/core": "^0.7.0",
+    "ai": "^6.0.208",
+    "dotenv": "^16.4.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
